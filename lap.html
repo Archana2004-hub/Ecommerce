@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subcategory Page</title>
+  <link rel="stylesheet" href="subcategory.css">
+</head>
+<body>
+   <script src="addtocart.js"></script>
+  <nav class="navbar">
+    <h1>ShopEasily</h1>
+  </nav>
+  <main>
+    <div class="card1">
+      <img src="ultrabook.png" alt="Smart Watch" width="200" height="200">
+      <div class="cont">
+         <p><b>ULTRA-BOOK LAPTOP</b></p>
+        <h3><del><h6> ₹49,000</h6></del>₹41,000</h3>
+        <p>4.1⭐ </p>
+        <button onclick="addToCart('Gaming  Smartphone', 5000)"> <b>Add to Cart</b></button>
+        <br>
+        <button onclick="buyNow('Gaming Smartphone', 5000)">Buy now</button>
+        <div class="cont1">
+          <h3>DESCRIPTION</h3>
+          <ul>
+            <li> 8 GB RAM | 128 GB ROM</li>
+            <li>16.93 cm (6.67 inch) Full HD +Display</li>
+            <li>50MP + 8MP | 32MP Front Camera</li>
+            <li>5500 maAh Battery</li>
+            <li>7s Gen 2 Processor</li>
+            <li>1 Year Warranty on Handset and 6 Months Warrantyon Accessories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+     <div class="card1">
+      <img src="gaminglaptop.png" alt="Smart Watch" width="200" height="200">
+      <div class="cont">
+         <p><b>GAMING LAPTOP</b></p>
+        <h3><del><h6> ₹65,000</h6></del>₹63,000</h3>
+        <p>4.1⭐  </p>
+        <button onclick="addToCart('Gaming  Smartphone', 5000)"> <b>Add to Cart</b></button>
+        <br>
+        <button onclick="buyNow('Gaming Smartphone', 5000)">Buy now</button>
+        <div class="cont1">
+          <h3>DESCRIPTION</h3>
+          <ul>
+            <li> 8 GB RAM | 128 GB ROM</li>
+            <li>16.93 cm (6.67 inch) Full HD +Display</li>
+            <li>50MP + 8MP | 32MP Front Camera</li>
+            <li>5500 maAh Battery</li>
+            <li>7s Gen 2 Processor</li>
+            <li>1 Year Warranty on Handset and 6 Months Warrantyon Accessories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+     <div class="card1">
+      <img src="2in1lap.png" alt="Smart Watch" width="200" height="200">
+      <div class="cont">
+         <p><b>2 IN 1 LAPTOP</b></p>
+        <h3><del><h6> ₹40,000</h6></del>₹37,000</h3>
+        <p>4.1⭐ </p>
+        <button onclick="addToCart('Gaming  Smartphone', 5000)"> <b>Add to Cart</b></button>
+        <br>
+        <button onclick="buyNow('Gaming Smartphone', 5000)">Buy now</button>
+        <div class="cont1">
+          <h3>DESCRIPTION</h3>
+          <ul>
+            <li> 8 GB RAM | 128 GB ROM</li>
+            <li>16.93 cm (6.67 inch) Full HD +Display</li>
+            <li>50MP + 8MP | 32MP Front Camera</li>
+            <li>5500 maAh Battery</li>
+            <li>7s Gen 2 Processor</li>
+            <li>1 Year Warranty on Handset and 6 Months Warrantyon Accessories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+     <div class="card1">
+      <img src="tabletlap.png" alt="Smart Watch" width="200" height="200">
+      <div class="cont">
+         <p><b>TABLET LAPTOP</b></p>
+        <h3><del><h6> ₹48,000</h6></del>₹47,000</h3>
+        <p>4.5 ⭐ </p>
+        <button onclick="addToCart('Gaming  Smartphone', 5000)"> <b>Add to Cart</b></button>
+        <br>
+        <button onclick="buyNow('Gaming Smartphone', 5000)">Buy now</button>
+        <div class="cont1">
+          <h3>DESCRIPTION</h3>
+          <ul>
+            <li> 8 GB RAM | 128 GB ROM</li>
+            <li>16.93 cm (6.67 inch) Full HD +Display</li>
+            <li>50MP + 8MP | 32MP Front Camera</li>
+            <li>5500 maAh Battery</li>
+            <li>7s Gen 2 Processor</li>
+            <li>1 Year Warranty on Handset and 6 Months Warrantyon Accessories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+<script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`"${name}" has been added to your cart!`);
+    }
+
+    function buyNow(name, price) {
+      addToCart(name, price);
+      alert(`Proceeding to buy "${name}" for ₹${price}`);
+    }
+
+
+    <!-- buy -->
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(`"${name}" has been added to your cart!`);
+  }
+
+  function buyNow(name, price) {
+    // Store selected product details temporarily
+    const selectedProduct = { name, price };
+    localStorage.setItem('buyNowItem', JSON.stringify(selectedProduct));
+
+    // Redirect to Buy Now page
+    window.location.href = 'buynow.html';
+  }
+</script>

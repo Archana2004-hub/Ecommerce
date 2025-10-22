@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+header {
+  background-color: black;
+  padding: 1rem 0;
+  color:rgb(105, 193, 224);/
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin: auto;
+}
+
+header.logo {
+  font-size: 1.8rem;
+  color: blue;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.0rem;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+.btn a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  background: white;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.products {
+  padding: 2rem;
+  text-align: center;
+  margin-top: 85px;
+}
+
+.products h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  margin-top: 1px;
+}
+
+.product-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px black;
+  width: 200px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.product-card button {
+  background-color:  rgb(61, 201, 213);
+  color: black;
+  padding: 0.3em 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.product-card button:hover {
+  background-color: rgb(44, 210, 14);
+}
+
+footer {
+  background-color: black;
+  color: rgb(105, 193, 224);
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 162px;
+}
+.logo,ul,li{
+  display: inline;
+  color: white;
+}
+
+
+ul a{
+   text-decoration: none;
+   color: rgb(179, 215, 228);
+   margin-right: 19px;
+}
+
+.search-bar {
+      display:flex;
+      margin-right: 150px;
+      align-items:right;
+      background: #fff;
+      border-radius: 5px;
+      padding: 1px 12px;
+      box-shadow: 2px 4px 8px  rgba(105, 195, 213, 0.951);
+      width: 690px;
+      transition: 0.3s;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 25px;
+    }
+
+    .search-bar button {
+      background: #4ed052;
+      border: none;
+      height: 25px;
+      color: rgb(17, 10, 10);
+      padding: 2px 8px;
+      margin-left: 68px;
+      border-radius: 2px;
+      margin-top: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #45a049;
+    }
+
+
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px; /* hidden by default */
+      width: 350px;
+      height: 100%;
+      background-color: #f8f8f8;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+      padding: 20px;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    .total {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1 class="logo">ShopEasily</h1>
+      <div class="search-container">
+   <section class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search Product Here...">
+    <button onclick="searchProduct()">Search</button>
+    
+   </section>
+
+   </div>
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="signin.html">SIGN-IN</a></li>
+       <li> <a onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</a></li>
+      </ul>
+  </header>
+
+
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart"></div>
+    <div class="total" id="total"></div>
+  </div>
+
+  <section class="products">
+    <h2>PRODUCT CATEGORY</h2>
+  <div class="product-grid">
+
+      <div class="product-card" id="smartphones">
+        <img src="smartphone.webp" alt="Product 1" />
+        <p><h4>SMARTPHONES</h4></p>
+        <button><a href="smart.html"><h3>View</h3></a></button>
+      </div>
+
+      <div class="product-card" id="headphones">
+        <img src="headphones.jpg" alt="Product 2" />
+        <p><h4>HEADPHONES</h4></p>
+        <button><a href="headph.html"><h3>View</h3></a></button>
+      </div>
+
+      <div class="product-card" id="laptops">
+        <img src=".vscode/lap.jpeg" alt="product 3"/>
+        <p><h4>LAPTOPS</h4></p>
+        <button><a href="lap.html"><h3>View</h3></a></button>
+      </div>
+
+    <div class="product-card" id="televisions">
+        <img src="teli.jpeg"   alt="product 4"/>
+        <br>
+        <br>
+        <p><h4>TELEVISIONS</h4></p>
+        <button><a href="television.html"><h3>View</h3></a></button>
+      </div>
+      <div class="product-card" id="smartwatches">
+        <img src="SMARTWATCH.png" alt="product 4"/>
+        <p><h4>SMARTWATCHES</h4></p>
+        <button><a href="smartwatch.html"><h3>View</h3></a></button>
+      </div>
+  </section>
+  <footer>
+    <p>&copy; 2025 ShopEasily. All rights reserved.</p>
+  </footer>
+  <script>
+  // Run search whenever user types
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    let input = this.value.toLowerCase();
+    let products = document.getElementsByClassName("product-card");
+    let foundAny = false;
+
+    for (let i = 0; i < products.length; i++) {
+      let productName = products[i].innerText.toLowerCase();
+
+      if (productName.includes(input)) {
+        products[i].style.display = "block";  // show
+        foundAny = true;
+      } else {
+        products[i].style.display = "none";   // hide
+      }
+    }
+
+    // Optional: show message if no products found
+    let noResultMsg = document.getElementById("noResults");
+    if (!foundAny && input !== "") {
+      if (!noResultMsg) {
+        noResultMsg = document.createElement("p");
+        noResultMsg.id = "noResults";
+        noResultMsg.style.color = "red";
+        noResultMsg.style.marginTop = "20px";
+        noResultMsg.innerText = "No products found!";
+        document.querySelector(".products").appendChild(noResultMsg);
+      }
+    } else {
+      if (noResultMsg) {
+        noResultMsg.remove();
+      }
+    }
+  });
+
+
+
+
+  <!-- cart -->
+   // Add item to cart
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      displayCart();
+    }
+
+    // Remove item from cart
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      displayCart();
+    }
+
+    // Toggle sidebar visibility
+    function toggleCart() {
+      const sidebar = document.getElementById('cartSidebar');
+      sidebar.classList.toggle('open');
+      displayCart();
+    }
+
+    // Display cart items and total
+    function displayCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartDiv = document.getElementById('cart');
+      const totalDiv = document.getElementById('total');
+      const cartCount = document.getElementById('cart-count');
+
+      cartDiv.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartDiv.innerHTML = '<p>Your cart is empty.</p>';
+        totalDiv.innerHTML = '';
+        cartCount.textContent = '0';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartDiv.innerHTML += `
+          <div class="cart-item">
+            ${item.name} - $${item.price}
+            <button onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      totalDiv.innerHTML = `Total: $${total}`;
+      cartCount.textContent = cart.length;
+    }
+
+    // Load cart on page load
+    window.onload = function () {
+      displayCart();
+    };
+ </script>
+</body>
+</html>

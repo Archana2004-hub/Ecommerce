@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTERATION FORM</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+body {
+    height: 700px;
+    display: grid;
+    place-content: center;
+    background-color: rgb(242, 245, 246);
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.container {
+    width: 320px;
+    height: 470px;
+    background-color: rgb(105, 193, 224);
+    border: 3px solid rgb(0, 21, 21);
+    border-radius: 5px;
+    border-spacing: 10%;
+    margin: top 100%;
+
+}
+.header {
+    padding:2px 0 2px 30px;
+    border-radius: 6px;
+}
+
+h2 {
+    font-size: 29px;
+    border-right: 50px;
+}
+input {
+    width: 275px;
+    height: 35px;
+    margin: 2px 0 12px 0;
+    padding-left: 10px;
+    outline: none;
+    border: 2px solid rgb(3, 12, 12);
+    border-radius: 3px;
+    font-size: 17px;
+}
+#regform{
+    margin-left: 15px;
+}
+
+button {
+    margin-bottom: 5px;
+    margin-left: 35px;
+    font-size: 15px;
+    width: 200px;
+    height: 35px;
+    color:rgb(11, 4, 4);
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: rgb(250, 247, 250);
+    border: 2px solid rgb(3, 12, 12);
+    cursor:pointer;
+}
+
+button :hover {
+    background-color: rgb(209, 193, 202);
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+            <div class="header">
+                <h2>REGISTER NOW</h2>
+            </div>
+            <form id="regform">
+                <input type ="text" id="username" placeholder="Enter Your Name" required /><br>
+                <input type ="email" id="email" placeholder="Enter Your Email" required />
+                <input type="tel" id="tel" name="tel" placeholder="Enter Your Phone Number" required/>
+                <input type ="address" id="address" placeholder="Enter Your Address" required/>
+                <input type ="password" id="password" placeholder="Enter Your Password" required/>
+                <button type="submit"><a href="login.html">REGISTER</a></button><p>if you already have an account <a href="login.html">Signin</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+        window.onload = function() {
+    document.getElementById('regform').addEventListener('submit',function(event){
+    event.preventDefault();
+    const username=document.getElementById('username').value;
+    const password=document.getElementById('password').value;
+    localStorage.setItem('registeredUser',username);
+    localStorage.setItem('userPassword',password);
+    window.location.href="login.html";
+    });
+}
+    </script>
+</body>
+</html>

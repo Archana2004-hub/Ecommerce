@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>login Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f9fdfd; 
+      font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+      background-color:  rgb(105, 193, 224);; 
+      border: 3px solid rgb(0, 21, 21);
+      width: 300px;
+      padding: 40px 30px;
+      margin: 150px auto;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: black;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      border: 3px solid rgb(0, 21, 21);
+      text-align: center;
+    }
+
+    input[type="submit"] {
+      border: 3px solid rgb(0, 21, 21);
+      padding: 8px 16px;
+      margin-top: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #8d7c7c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>WELCOME</h1>
+    <form id="loginform">
+      <input type="text" placeholder="Enter Your Name"  id="username" required /><br>
+      <input type="password" placeholder="Enter Your Password" id="password" required /><br>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+  <script>
+   document.getElementById('loginform').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const enteredUsername = document.getElementById('username').value;
+    const registeredUsername = localStorage.getItem('registeredUser');
+    const enteredPassword=document.getElementById('password').value;
+    const registeredPassword=localStorage.getItem('userPassword');
+
+    if (enteredUsername === registeredUsername && enteredPassword===registeredPassword) {
+         window.location.href = 'index.html';
+    } else {
+        alert(' error');
+    }
+});
+  </script>
+</body>
+</html>
